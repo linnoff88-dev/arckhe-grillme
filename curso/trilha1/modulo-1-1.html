@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="grillme" name="ARCKHÉ-course"/>
-<title>Módulo 1.1 · Por que extrair contexto é o jogo todo | Grill Me</title>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="grillme" name="ARCKHÉ-course"> <title>Módulo 1.1 · Por que extrair contexto é o jogo todo | Grill Me</title> <script data-arckhé-manifest="" type="application/json"> {
     "course": "grillme",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -24,10 +45,7 @@
         { "id": "4-1", "title": "Aplicando o grill-me de verdade", "topics": 8, "href": "curso/trilha4/modulo-4-1.html" }
       ]}
     ]
-  }
-  </script>
-<script>
-  (function () {
+  } </script> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -64,419 +82,9 @@
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%');
       s.setProperty('--accent', 'hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
       primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
-    } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [id^="topico-"] { scroll-margin-top: 5rem; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-emerald-300 { color: #047857; }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    .ARCKHÉ-toc-link.is-active { color: #34d399; font-weight: 600; }
-    html:not(.dark) .ARCKHÉ-toc-link.is-active { color: #059669; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a>
-<!-- NAVIGATION (T1 ativa) -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🔥</span><span class="font-bold text-lg hidden sm:inline">Grill Me</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Técnicas</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">O Skill</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-<button class="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" type="button"><span aria-hidden="true">◷</span><span class="hidden sm:inline">Jornada</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span></button>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.1</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 Por que extrair contexto é o jogo todo</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">O modelo é o mesmo pra todo mundo. A vantagem está no contexto preso na sua cabeça — e tirá-lo de lá, organizado, é o trabalho que mais rende.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">8</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~45</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[210px_1fr] lg:gap-10">
-<!-- TOC STICKY -->
-<nav aria-label="Índice do módulo" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Seçêo <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">8</span></p>
-<ul class="space-y-1.5 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-1">1. O modelo é igual</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-2">2. Contexto e voz</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-3">3. A extraçêo</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-4">4. Brain dump nêo basta</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-5">5. Afiar o machado</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-6">6. A curva de iteraçêo</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-7">7. O capture file</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-8">8. Quando usar</a></li>
-</ul>
-</nav>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<!-- SEÇêO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-1" id="topico-1">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold">🤖 O modelo é igual pra todos</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t1-p1">Comece pela constataçêo incômoda: se você usa <strong class="text-emerald-400">Claude Opus 4.8</strong> e seu concorrente também, vocês partem exatamente do mesmo lugar. O mesmo prompt, no mesmo modelo, tende a produzir o mesmo tipo de resposta. O modelo virou <strong>commodity</strong> — um insumo idêntico para todo mundo.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6">
-<p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Novo aqui?</span> Um <strong>modelo</strong> (ou <strong>LLM</strong>) é a IA que roda atrás de coisas como o ChatGPT e o Claude. "Mesmo modelo" significa que a inteligência de base é literalmente a mesma para qualquer pessoa que o usa.</p>
-</div>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💡</span> A ideia central</h3>
-<p class="text-neutral-300">Se o modelo é igual, ele <strong>nêo pode</strong> ser o seu diferencial. Perseguir "o prompt perfeito" é otimizar a parte que todo mundo já tem igual. O diferencial está em outro lugar — e os próximos tópicos mostram onde.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Commodity</div><p class="text-xs text-neutral-400">O modelo é insumo igual pra todos.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Mesmo input</div><p class="text-xs text-neutral-400">Mesmo prompt → mesma classe de output.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Prompt ≠ vantagem</div><p class="text-xs text-neutral-400">Afinar prompt rende pouco sozinho.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Onde está</div><p class="text-xs text-neutral-400">A vantagem está no contexto.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span>
-</button>
-</div>
-</section>
-<!-- SEÇêO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-2" id="topico-2">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold">🎨 Contexto, taste e voz</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t2-p1">O que torna um resultado <em>seu</em> é o que você adiciona ao modelo: seu <strong class="text-emerald-400">contexto</strong>, seu gosto (<em>taste</em>), sua voz e suas decisões. É isso que faz o output deixar de soar como "qualquer IA" e passar a soar como você ou como a sua empresa.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6">
-<p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">O que é "contexto"?</span> É todo o conhecimento que você dá ao modelo além do pedido em si: como você decide as coisas, exemplos do seu jeito, regras do seu negócio. Em Claude Code, isso costuma morar em <strong>skills</strong> e <strong>docs</strong>. Um <strong>skill</strong> é um pedaço de instruçêo reutilizável que o modelo carrega quando o assunto aparece.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sem o seu contexto</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Texto correto, porém genérico — "soa como IA".</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Decisões na média do mundo, nêo nas suas.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você reescreve tudo no fim pra parecer seu.</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Com o seu contexto</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Output já sai na sua voz e nas suas regras.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Decisões refletem o seu jeito de fazer.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Menos retrabalho: aprova mais, reescreve menos.</span></li>
-</ul>
-</div>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Contexto</div><p class="text-xs text-neutral-400">O que você dá além do pedido.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Taste</div><p class="text-xs text-neutral-400">Seu gosto e critério de qualidade.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Voz</div><p class="text-xs text-neutral-400">O jeito que soa como você.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Decisões</div><p class="text-xs text-neutral-400">Suas escolhas, nêo a média.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-3" id="topico-3">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold">🧠 O problema é a extraçêo</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t3-p1">Se o contexto é a vantagem, por que ele nêo está no seu sistema? Porque a parte verdadeiramente difícil é a <strong class="text-emerald-400">extraçêo</strong>: tirar o conhecimento da sua cabeça, onde ele vive de forma <strong>tácita</strong> e desorganizada, e colocá-lo num formato que a IA possa usar.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6">
-<p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Conhecimento tácito vs. explícito.</span> <strong>Tácito</strong> é o que você sabe fazer mas nêo consegue explicar de imediato (andar de bicicleta, "sentir" que um preço está errado). <strong>Explícito</strong> é o que já está escrito e organizado. O grill-me existe para converter tácito em explícito.</p>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔍</span> Por que dói extrair</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>• Você já sabe tanto que <strong>pula etapas</strong> sem perceber — a "maldiçêo do conhecimento".</li>
-<li>• Muita coisa só aparece quando <strong>alguém pergunta</strong> diretamente sobre ela.</li>
-<li>• Explicar o próprio processo expõe partes que <strong>você mesmo nêo domina</strong> têo bem quanto pensava.</li>
-</ul>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Tácito</div><p class="text-xs text-neutral-400">Você sabe, mas nêo escreveu.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Explícito</div><p class="text-xs text-neutral-400">Já organizado e legível.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Gargalo</div><p class="text-xs text-neutral-400">A extraçêo, nêo o modelo.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Maldiçêo</div><p class="text-xs text-neutral-400">Quem sabe, pula etapas.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-4" id="topico-4">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold">💨 Brain dump nêo basta</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t4-p1">A reaçêo natural é: "vou despejar tudo no Claude por 5 minutos e está bom o suficiente". <strong class="text-emerald-400">Nunca é bom o suficiente.</strong> O despejo livre é refém dos seus próprios pontos cegos — você fala do que lembra, generaliza o que é nuance e nem percebe os buracos.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Brain dump de 5 min</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você decide o que é relevante — e omite o resto.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Generaliza a nuance ("depende") sem detalhar.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Buracos ficam invisíveis: ninguém os aponta.</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Entrevista dirigida</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>As perguntas puxam o que você nêo traria sozinho.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Cada galho da decisêo é percorrido até o fim.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Os buracos viram perguntas — e depois, flags.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🎯</span> Dica</h3>
-<p class="text-neutral-300 text-sm">Quando se pegar pensando "já expliquei o suficiente", é exatamente aí que o grill-me ganha valor: a próxima pergunta costuma revelar algo que você jamais teria escrito espontaneamente.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Pontos cegos</div><p class="text-xs text-neutral-400">Você nêo sabe o que omitiu.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Nuance perdida</div><p class="text-xs text-neutral-400">Generalizar mata o detalhe.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Perguntar &gt; despejar</div><p class="text-xs text-neutral-400">A pergunta expõe o buraco.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">"Suficiente"</div><p class="text-xs text-neutral-400">É o sinal de parar cedo demais.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-5" id="topico-5">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold">🪓 Afiar o machado</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t5-p1">A frase atribuída a Lincoln resume a aposta do grill-me: <em>"Se eu tivesse 6 horas para cortar uma árvore, passaria as 4 primeiras afiando o machado."</em> Grilar é a parte de afiar — investir tempo na frente para que tudo depois corra muito mais fácil.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold mb-2">As 4 horas afiando (parece improdutivo)</h4>
-<p class="text-neutral-300 text-sm">A sessêo de grill-me é lenta, repetitiva e às vezes desconfortável. Bate a sensaçêo de "isso é perda de tempo".</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold mb-2">As 2 horas cortando (o trabalho real)</h4>
-<p class="text-neutral-300 text-sm">Com o contexto extraído, o skill ou o projeto saem muito mais certos de primeira. O corte é rápido porque o machado estava afiado.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">⏳</span> Paciência produtiva</h3>
-<p class="text-neutral-300 text-sm">O custo do grill-me é sentido <strong>agora</strong>; o retorno aparece <strong>depois</strong>, espalhado por todas as vezes que você usa o skill ou o doc resultante. É um investimento, nêo um gasto.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Custo na frente</div><p class="text-xs text-neutral-400">Tempo chato, mas curto.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Retorno depois</div><p class="text-xs text-neutral-400">Em cada uso futuro.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Investimento</div><p class="text-xs text-neutral-400">Nêo é gasto, é capital.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Afiar &gt; cortar</div><p class="text-xs text-neutral-400">Preparo vence força bruta.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-6" id="topico-6">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold">📈 A curva de iteraçêo</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t6-p1">Nenhum skill nasce perfeito. Você itera. A questêo é <strong class="text-emerald-400">de qual patamar você parte</strong>. Sem grill-me, a iteraçêo 1 começa perto de 70% de acerto e sobe devagar. Com grill-me, você salta para perto de 90% logo na primeira versêo — e ainda itera, só que de muito mais alto.</p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden">
-<svg aria-label="Duas curvas de melhoria por iteraçêo: sem grill-me começa em 70% e sobe devagar; com grill-me começa perto de 90% desde a iteraçêo 1" class="w-full h-auto" role="img" viewbox="0 0 1000 320">
-<defs>
-<lineargradient id="t1m-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<pattern height="40" id="t1m-grid" patternunits="userSpaceOnUse" width="40"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.10" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#t1m-grid)" height="320" width="1000" x="0" y="0"></rect>
-<!-- eixos -->
-<line stroke="#4b5563" stroke-width="1.5" x1="90" x2="90" y1="40" y2="270"></line>
-<line stroke="#4b5563" stroke-width="1.5" x1="90" x2="950" y1="270" y2="270"></line>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="60">100%</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="120">90%</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="200">70%</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="520" y="298">iterações →</text>
-<!-- linha de teto 95% -->
-<line opacity="0.6" stroke="#697B93" stroke-dasharray="6 6" stroke-width="1.4" x1="90" x2="950" y1="78" y2="78"></line>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="11" text-anchor="end" x="945" y="72">~95% (battle-tested)</text>
-<!-- curva sem grill-me -->
-<path d="M90,200 C260,150 520,110 950,90" fill="none" stroke="#9ca3af" stroke-dasharray="7 6" stroke-width="2.5"></path>
-<circle cx="90" cy="200" fill="#9ca3af" r="5"></circle>
-<text fill="#cbd5e1" font-family="Inter,sans-serif" font-size="13" x="120" y="225">sem grill-me: parte de 70%, sobe devagar</text>
-<!-- curva com grill-me -->
-<path d="M90,108 C300,96 600,86 950,80" fill="none" stroke="url(#t1m-grad)" stroke-width="3.5"></path>
-<circle cx="90" cy="108" fill="#34d399" r="6"></circle>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="120" y="100">com grill-me: já parte perto de 90%</text>
-<!-- destaque do salto -->
-<line stroke="#34d399" stroke-dasharray="3 3" stroke-width="2" x1="90" x2="90" y1="200" y2="108"></line>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="12" x="100" y="160">o salto inicial</text>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Olhe os dois pontos de partida na esquerda: o tempo gasto grilando antecipa ganhos que, sem ele, exigiriam muitas iterações. O teto (~95%) nunca vira 100% — o skill evolui com você e com o negócio.</p>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Patamar inicial</div><p class="text-xs text-neutral-400">70% vs. 90% na iteraçêo 1.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Menos voltas</div><p class="text-xs text-neutral-400">Chega ao "bom" mais rápido.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Teto ~95%</div><p class="text-xs text-neutral-400">Nunca 100% — e tudo bem.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Evolui sempre</div><p class="text-xs text-neutral-400">O skill muda com você.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 7 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-7" id="topico-7">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">7</span>
-<h2 class="text-2xl font-bold">📄 O capture file</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t7-p1">Aqui está o coraçêo da versêo prática do grill-me: <strong class="text-emerald-400">o arquivo é a fonte da verdade</strong>, nêo a memória do modelo. Toda resposta é gravada num markdown dentro de <code class="text-xs text-primary">brainstorms/</code> — antes da próxima pergunta. O arquivo, e nêo o contexto da conversa, guarda tudo.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6">
-<p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Janela de contexto?</span> É a "memória de curto prazo" do modelo na conversa atual. Ela tem limite: numa entrevista longa, o começo pode ser resumido ou esquecido. Por isso o <strong>checkpoint</strong> (gravar em disco a cada resposta) é o que impede que algo se perca.</p>
-</div>
-<div class="bg-dark-900 border border-dark-600 rounded-xl p-5 mb-6 overflow-x-auto">
-<div class="flex items-center gap-2 mb-3"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span><span class="text-xs text-neutral-500 ml-2">brainstorms/2026-06-22-packaging.md · recriaçêo ilustrativa</span></div>
-<pre class="font-mono text-xs text-neutral-300 leading-relaxed"># Packaging: Brainstorm / Discovery Notes
+    } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../assets/learn.css" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[id^=topico-]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-emerald-300{color:#047857}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}.ARCKHÉ-toc-link.is-active{color:#34d399;font-weight:600}html:not(.dark) .ARCKHÉ-toc-link.is-active{color:#059669}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-grillme/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🔥</span><span class="font-bold text-lg hidden sm:inline">Grill Me</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Técnicas</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">O Skill</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <button class="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-arckhé-journey-open="" type="button"><span aria-hidden="true">◷</span><span class="hidden sm:inline">Jornada</span><span aria-hidden="true" class="ARCKHÉ-journey-badge hidden"></span></button> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span> <span class="text-emerald-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 Por que extrair contexto é o jogo todo</h1> <p class="text-lg text-neutral-400 max-w-3xl">O modelo é o mesmo pra todo mundo. A vantagem está no contexto preso na sua cabeça — e tirá-lo de lá, organizado, é o trabalho que mais rende.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">8</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~45</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:grid lg:grid-cols-[210px_1fr] lg:gap-10"> <nav aria-label="Índice do módulo" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Seção <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">8</span></p> <ul class="space-y-1.5 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-1">1. O modelo é igual</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-2">2. Contexto e voz</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-3">3. A extração</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-4">4. Brain dump não basta</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-5">5. Afiar o machado</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-6">6. A curva de iteração</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-7">7. O capture file</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400 transition-colors" href="#topico-8">8. Quando usar</a></li> </ul> </nav> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-1" id="topico-1"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">🤖 O modelo é igual pra todos</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t1-p1">Comece pela constatação incômoda: se você usa <strong class="text-emerald-400">Claude Opus 4.8</strong> e seu concorrente também, vocês partem exatamente do mesmo lugar. O mesmo prompt, no mesmo modelo, tende a produzir o mesmo tipo de resposta. O modelo virou <strong>commodity</strong> — um insumo idêntico para todo mundo.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6"> <p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Novo aqui?</span> Um <strong>modelo</strong> (ou <strong>LLM</strong>) é a IA que roda atrás de coisas como o ChatGPT e o Claude. "Mesmo modelo" significa que a inteligência de base é literalmente a mesma para qualquer pessoa que o usa.</p> </div> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💡</span> A ideia central</h3> <p class="text-neutral-300">Se o modelo é igual, ele <strong>não pode</strong> ser o seu diferencial. Perseguir "o prompt perfeito" é otimizar a parte que todo mundo já tem igual. O diferencial está em outro lugar — e os próximos tópicos mostram onde.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Commodity</div><p class="text-xs text-neutral-400">O modelo é insumo igual pra todos.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Mesmo input</div><p class="text-xs text-neutral-400">Mesmo prompt → mesma classe de output.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Prompt ≠ vantagem</div><p class="text-xs text-neutral-400">Afinar prompt rende pouco sozinho.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Onde está</div><p class="text-xs text-neutral-400">A vantagem está no contexto.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-2" id="topico-2"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">🎨 Contexto, taste e voz</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t2-p1">O que torna um resultado <em>seu</em> é o que você adiciona ao modelo: seu <strong class="text-emerald-400">contexto</strong>, seu gosto (<em>taste</em>), sua voz e suas decisões. É isso que faz o output deixar de soar como "qualquer IA" e passar a soar como você ou como a sua empresa.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6"> <p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">O que é "contexto"?</span> É todo o conhecimento que você dá ao modelo além do pedido em si: como você decide as coisas, exemplos do seu jeito, regras do seu negócio. Em Claude Code, isso costuma morar em <strong>skills</strong> e <strong>docs</strong>. Um <strong>skill</strong> é um pedaço de instrução reutilizável que o modelo carrega quando o assunto aparece.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sem o seu contexto</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Texto correto, porém genérico — "soa como IA".</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Decisões na média do mundo, não nas suas.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você reescreve tudo no fim pra parecer seu.</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Com o seu contexto</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Output já sai na sua voz e nas suas regras.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Decisões refletem o seu jeito de fazer.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Menos retrabalho: aprova mais, reescreve menos.</span></li> </ul> </div> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Contexto</div><p class="text-xs text-neutral-400">O que você dá além do pedido.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Taste</div><p class="text-xs text-neutral-400">Seu gosto e critério de qualidade.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Voz</div><p class="text-xs text-neutral-400">O jeito que soa como você.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Decisões</div><p class="text-xs text-neutral-400">Suas escolhas, não a média.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-3" id="topico-3"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">🧠 O problema é a extração</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t3-p1">Se o contexto é a vantagem, por que ele não está no seu sistema? Porque a parte verdadeiramente difícil é a <strong class="text-emerald-400">extração</strong>: tirar o conhecimento da sua cabeça, onde ele vive de forma <strong>tácita</strong> e desorganizada, e colocá-lo num formato que a IA possa usar.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6"> <p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Conhecimento tácito vs. explícito.</span> <strong>Tácito</strong> é o que você sabe fazer mas não consegue explicar de imediato (andar de bicicleta, "sentir" que um preço está errado). <strong>Explícito</strong> é o que já está escrito e organizado. O grill-me existe para converter tácito em explícito.</p> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔍</span> Por que dói extrair</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Você já sabe tanto que <strong>pula etapas</strong> sem perceber — a "maldição do conhecimento".</li> <li>• Muita coisa só aparece quando <strong>alguém pergunta</strong> diretamente sobre ela.</li> <li>• Explicar o próprio processo expõe partes que <strong>você mesmo não domina</strong> tão bem quanto pensava.</li> </ul> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Tácito</div><p class="text-xs text-neutral-400">Você sabe, mas não escreveu.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Explícito</div><p class="text-xs text-neutral-400">Já organizado e legível.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Gargalo</div><p class="text-xs text-neutral-400">A extração, não o modelo.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Maldição</div><p class="text-xs text-neutral-400">Quem sabe, pula etapas.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-4" id="topico-4"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">💨 Brain dump não basta</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t4-p1">A reação natural é: "vou despejar tudo no Claude por 5 minutos e está bom o suficiente". <strong class="text-emerald-400">Nunca é bom o suficiente.</strong> O despejo livre é refém dos seus próprios pontos cegos — você fala do que lembra, generaliza o que é nuance e nem percebe os buracos.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Brain dump de 5 min</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você decide o que é relevante — e omite o resto.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Generaliza a nuance ("depende") sem detalhar.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Buracos ficam invisíveis: ninguém os aponta.</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Entrevista dirigida</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>As perguntas puxam o que você não traria sozinho.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Cada galho da decisão é percorrido até o fim.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Os buracos viram perguntas — e depois, flags.</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🎯</span> Dica</h3> <p class="text-neutral-300 text-sm">Quando se pegar pensando "já expliquei o suficiente", é exatamente aí que o grill-me ganha valor: a próxima pergunta costuma revelar algo que você jamais teria escrito espontaneamente.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Pontos cegos</div><p class="text-xs text-neutral-400">Você não sabe o que omitiu.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Nuance perdida</div><p class="text-xs text-neutral-400">Generalizar mata o detalhe.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Perguntar &gt; despejar</div><p class="text-xs text-neutral-400">A pergunta expõe o buraco.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">"Suficiente"</div><p class="text-xs text-neutral-400">É o sinal de parar cedo demais.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-5" id="topico-5"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">🪓 Afiar o machado</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t5-p1">A frase atribuída a Lincoln resume a aposta do grill-me: <em>"Se eu tivesse 6 horas para cortar uma árvore, passaria as 4 primeiras afiando o machado."</em> Grilar é a parte de afiar — investir tempo na frente para que tudo depois corra muito mais fácil.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">As 4 horas afiando (parece improdutivo)</h4> <p class="text-neutral-300 text-sm">A sessão de grill-me é lenta, repetitiva e às vezes desconfortável. Bate a sensação de "isso é perda de tempo".</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">As 2 horas cortando (o trabalho real)</h4> <p class="text-neutral-300 text-sm">Com o contexto extraído, o skill ou o projeto saem muito mais certos de primeira. O corte é rápido porque o machado estava afiado.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">⏳</span> Paciência produtiva</h3> <p class="text-neutral-300 text-sm">O custo do grill-me é sentido <strong>agora</strong>; o retorno aparece <strong>depois</strong>, espalhado por todas as vezes que você usa o skill ou o doc resultante. É um investimento, não um gasto.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Custo na frente</div><p class="text-xs text-neutral-400">Tempo chato, mas curto.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Retorno depois</div><p class="text-xs text-neutral-400">Em cada uso futuro.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Investimento</div><p class="text-xs text-neutral-400">Não é gasto, é capital.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Afiar &gt; cortar</div><p class="text-xs text-neutral-400">Preparo vence força bruta.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-6" id="topico-6"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">📈 A curva de iteração</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t6-p1">Nenhum skill nasce perfeito. Você itera. A questão é <strong class="text-emerald-400">de qual patamar você parte</strong>. Sem grill-me, a iteração 1 começa perto de 70% de acerto e sobe devagar. Com grill-me, você salta para perto de 90% logo na primeira versão — e ainda itera, só que de muito mais alto.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden"> <svg aria-label="Duas curvas de melhoria por iteração: sem grill-me começa em 70% e sobe devagar; com grill-me começa perto de 90% desde a iteração 1" class="w-full h-auto" role="img" viewbox="0 0 1000 320"> <defs> <lineargradient id="t1m-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <pattern height="40" id="t1m-grid" patternunits="userSpaceOnUse" width="40"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.10" r="1.3"></circle></pattern> </defs> <rect fill="url(#t1m-grid)" height="320" width="1000" x="0" y="0"></rect> <line stroke="#4b5563" stroke-width="1.5" x1="90" x2="90" y1="40" y2="270"></line> <line stroke="#4b5563" stroke-width="1.5" x1="90" x2="950" y1="270" y2="270"></line> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="60">100%</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="120">90%</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="end" x="60" y="200">70%</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="520" y="298">iterações →</text> <line opacity="0.6" stroke="#697B93" stroke-dasharray="6 6" stroke-width="1.4" x1="90" x2="950" y1="78" y2="78"></line> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="11" text-anchor="end" x="945" y="72">~95% (battle-tested)</text> <path d="M90,200 C260,150 520,110 950,90" fill="none" stroke="#9ca3af" stroke-dasharray="7 6" stroke-width="2.5"></path> <circle cx="90" cy="200" fill="#9ca3af" r="5"></circle> <text fill="#cbd5e1" font-family="Inter,sans-serif" font-size="13" x="120" y="225">sem grill-me: parte de 70%, sobe devagar</text> <path d="M90,108 C300,96 600,86 950,80" fill="none" stroke="url(#t1m-grad)" stroke-width="3.5"></path> <circle cx="90" cy="108" fill="#34d399" r="6"></circle> <text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="120" y="100">com grill-me: já parte perto de 90%</text> <line stroke="#34d399" stroke-dasharray="3 3" stroke-width="2" x1="90" x2="90" y1="200" y2="108"></line> <text fill="#34d399" font-family="Inter,sans-serif" font-size="12" x="100" y="160">o salto inicial</text> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Olhe os dois pontos de partida na esquerda: o tempo gasto grilando antecipa ganhos que, sem ele, exigiriam muitas iterações. O teto (~95%) nunca vira 100% — o skill evolui com você e com o negócio.</p> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Patamar inicial</div><p class="text-xs text-neutral-400">70% vs. 90% na iteração 1.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Menos voltas</div><p class="text-xs text-neutral-400">Chega ao "bom" mais rápido.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Teto ~95%</div><p class="text-xs text-neutral-400">Nunca 100% — e tudo bem.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Evolui sempre</div><p class="text-xs text-neutral-400">O skill muda com você.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-7" id="topico-7"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">7</span> <h2 class="text-2xl font-bold">📄 O capture file</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t7-p1">Aqui está o coração da versão prática do grill-me: <strong class="text-emerald-400">o arquivo é a fonte da verdade</strong>, não a memória do modelo. Toda resposta é gravada num markdown dentro de <code class="text-xs text-primary">brainstorms/</code> — antes da próxima pergunta. O arquivo, e não o contexto da conversa, guarda tudo.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4 mb-6"> <p class="text-sm text-neutral-300"><span class="text-emerald-400 font-semibold">Janela de contexto?</span> É a "memória de curto prazo" do modelo na conversa atual. Ela tem limite: numa entrevista longa, o começo pode ser resumido ou esquecido. Por isso o <strong>checkpoint</strong> (gravar em disco a cada resposta) é o que impede que algo se perca.</p> </div> <div class="bg-dark-900 border border-dark-600 rounded-xl p-5 mb-6 overflow-x-auto"> <div class="flex items-center gap-2 mb-3"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span><span class="text-xs text-neutral-500 ml-2">brainstorms/2026-06-22-packaging.md · recriação ilustrativa</span></div> <pre class="font-mono text-xs text-neutral-300 leading-relaxed"># Packaging: Brainstorm / Discovery Notes
 Date: 2026-06-22 · Goal: extrair o processo de embalagem
 
 ## Summary / key decisions
@@ -489,96 +97,7 @@ Date: 2026-06-22 · Goal: extrair o processo de embalagem
 - Flags: tabela de custo por caixa -&gt; pedir ao financeiro
 
 ## Open flags (pending input)
-- tabela de custo por caixa -&gt; financeiro</pre>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">📌</span> Por que disco vence memória</h3>
-<p class="text-neutral-300 text-sm">Se a entrevista durar uma hora, o modelo <strong>vai</strong> conflar ou esquecer detalhes do início conforme o contexto enche. O arquivo nêo esquece. Se a sessêo cair agora, ele já contém tudo que foi dito até aqui.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">brainstorms/</div><p class="text-xs text-neutral-400">Uma casa previsível.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Checkpoint</div><p class="text-xs text-neutral-400">Grava a cada resposta.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Fonte da verdade</div><p class="text-xs text-neutral-400">Arquivo &gt; contexto.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">À prova de queda</div><p class="text-xs text-neutral-400">Perdeu sessêo? Nada se perde.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- SEÇêO 8 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-8" id="topico-8">
-<div class="flex items-start justify-between gap-3 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">8</span>
-<h2 class="text-2xl font-bold">🎯 Quando usar (e quando nêo)</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-1-t8-p1">O grill-me é uma ferramenta de <strong class="text-emerald-400">extraçêo</strong>, nêo um martelo universal. Ele brilha quando há conhecimento denso e desorganizado a tirar de alguém. Para uma tarefa trivial e já bem definida, ele só atrapalha.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Use quando</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Quer <strong>estressar um plano</strong> ou design antes de executar.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Está fazendo <strong>discovery</strong> com cliente ou stakeholder.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Quer extrair um <strong>processo do negócio</strong> que mora só na sua cabeça.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Vai construir ou melhorar um <strong>skill</strong> e quer começar de cima.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Evite quando</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>A tarefa é <strong>óbvia</strong> e já totalmente especificada.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Nêo há conhecimento tácito a extrair — só execuçêo.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>A resposta está <strong>no codebase/doc</strong> (aí é só ler).</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você quer velocidade num passo mecânico.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🧭</span> Regra de bolso</h3>
-<p class="text-neutral-300 text-sm">Pergunte: "existe algo importante que só está na minha cabeça?" Se sim, grille. Se a resposta está num arquivo ou é trivial, pule o grill-me e vá direto ao trabalho.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Estressar plano</div><p class="text-xs text-neutral-400">Achar furos antes.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Discovery</div><p class="text-xs text-neutral-400">Extrair de stakeholders.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Processo</div><p class="text-xs text-neutral-400">Documentar o que é tácito.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Nêo: trivial</div><p class="text-xs text-neutral-400">Tarefa óbvia dispensa.</p></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-8">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🧠</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O modelo é commodity</strong><span class="text-neutral-400"> — a vantagem nêo está no prompt, está no contexto.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">A extraçêo é o gargalo</strong><span class="text-neutral-400"> — converter conhecimento tácito em explícito.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Brain dump nêo basta</strong><span class="text-neutral-400"> — só a entrevista dirigida expõe os buracos.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Afiar o machado</strong><span class="text-neutral-400"> — investir na frente faz você saltar para ~90% na iteraçêo 1.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O capture file é a verdade</strong><span class="text-neutral-400"> — checkpoint em disco a cada resposta.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próxima trilha:</h3>
-<p class="text-neutral-300">Trilha 2 · <strong>As Técnicas</strong> — como a entrevista funciona por dentro: uma pergunta por vez, resposta recomendada, árvore de dependências, flags e checkpoint.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha 1</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/modulo-2-1.html">Próxima: As Técnicas →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🔥 Grill Me — Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button) {
+- tabela de custo por caixa -&gt; financeiro</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">📌</span> Por que disco vence memória</h3> <p class="text-neutral-300 text-sm">Se a entrevista durar uma hora, o modelo <strong>vai</strong> conflar ou esquecer detalhes do início conforme o contexto enche. O arquivo não esquece. Se a sessão cair agora, ele já contém tudo que foi dito até aqui.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">brainstorms/</div><p class="text-xs text-neutral-400">Uma casa previsível.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Checkpoint</div><p class="text-xs text-neutral-400">Grava a cada resposta.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Fonte da verdade</div><p class="text-xs text-neutral-400">Arquivo &gt; contexto.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">À prova de queda</div><p class="text-xs text-neutral-400">Perdeu sessão? Nada se perde.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-8" id="topico-8"> <div class="flex items-start justify-between gap-3 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">8</span> <h2 class="text-2xl font-bold">🎯 Quando usar (e quando não)</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tenho dúvida</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-1-t8-p1">O grill-me é uma ferramenta de <strong class="text-emerald-400">extração</strong>, não um martelo universal. Ele brilha quando há conhecimento denso e desorganizado a tirar de alguém. Para uma tarefa trivial e já bem definida, ele só atrapalha.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Use quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Quer <strong>estressar um plano</strong> ou design antes de executar.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Está fazendo <strong>discovery</strong> com cliente ou stakeholder.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Quer extrair um <strong>processo do negócio</strong> que mora só na sua cabeça.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Vai construir ou melhorar um <strong>skill</strong> e quer começar de cima.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Evite quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>A tarefa é <strong>óbvia</strong> e já totalmente especificada.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Não há conhecimento tácito a extrair — só execução.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>A resposta está <strong>no codebase/doc</strong> (aí é só ler).</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você quer velocidade num passo mecânico.</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🧭</span> Regra de bolso</h3> <p class="text-neutral-300 text-sm">Pergunte: "existe algo importante que só está na minha cabeça?" Se sim, grille. Se a resposta está num arquivo ou é trivial, pule o grill-me e vá direto ao trabalho.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Estressar plano</div><p class="text-xs text-neutral-400">Achar furos antes.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Discovery</div><p class="text-xs text-neutral-400">Extrair de stakeholders.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Processo</div><p class="text-xs text-neutral-400">Documentar o que é tácito.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4"><div class="text-emerald-400 font-bold text-sm mb-1">Não: trivial</div><p class="text-xs text-neutral-400">Tarefa óbvia dispensa.</p></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como lido</span></button> </div> </section> <section class="mb-8"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🧠</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O modelo é commodity</strong><span class="text-neutral-400"> — a vantagem não está no prompt, está no contexto.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">A extração é o gargalo</strong><span class="text-neutral-400"> — converter conhecimento tácito em explícito.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Brain dump não basta</strong><span class="text-neutral-400"> — só a entrevista dirigida expõe os buracos.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Afiar o machado</strong><span class="text-neutral-400"> — investir na frente faz você saltar para ~90% na iteração 1.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O capture file é a verdade</strong><span class="text-neutral-400"> — checkpoint em disco a cada resposta.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próxima trilha:</h3> <p class="text-neutral-300">Trilha 2 · <strong>As Técnicas</strong> — como a entrevista funciona por dentro: uma pergunta por vez, resposta recomendada, árvore de dependências, flags e checkpoint.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha 1</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/modulo-2-1.html">Próxima: As Técnicas →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🔥 Grill Me — Curso ARCKHÉ · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       const explanation = topicItem.querySelector('.topic-explanation');
@@ -604,9 +123,4 @@ Date: 2026-06-22 · Goal: extrair o processo de embalagem
     });
     function openModal(id){ const m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden')); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  </script>
-<script src="../../assets/learn.js"></script>
-<script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();</script>
-</body>
-</html>
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); }); </script> <script src="../../assets/learn.js"></script> <script>if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') window.ARCKHÉ.init();</script> </body> </html> 
