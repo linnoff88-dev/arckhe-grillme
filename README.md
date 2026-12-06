@@ -19,4 +19,4 @@ Abra `index.html` no navegador ou acesse a versão publicada.
 
 Baseado no skill **grill-me** (Matt Pocock) e na variação com checkpointing.
 
-— [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-grillme)
+— [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-grillme/)
